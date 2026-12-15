@@ -1,8 +1,7 @@
 package com.nubank.capitalgain.core.calculator.application;
 
-
-import com.nubank.capitalgain.core.calculator.application.dto.FeeDto;
-import com.nubank.capitalgain.core.calculator.application.dto.TradesDto;
+import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
+import com.nubank.capitalgain.core.calculator.application.dto.TradeDto;
 import java.util.List;
 
 /**
@@ -11,11 +10,10 @@ import java.util.List;
 public interface TaxCalculatorUseCasePort {
 
     /**
-     * Calculate the taxas for the given trades.
+     * Calculate the result of each trade of one simulation.
      *
-     * @param trades list trade
-     * @return fees list
+     * @param trades trades in the order they happened
+     * @return one result per trade, in the same order
      */
-    List<FeeDto> calculate(TradesDto trades);
-
+    List<OperationResultDto> calculate(List<TradeDto> trades);
 }

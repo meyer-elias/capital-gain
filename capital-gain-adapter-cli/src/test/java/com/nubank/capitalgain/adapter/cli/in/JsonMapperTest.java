@@ -4,7 +4,8 @@ import static net.javacrumbs.jsonunit.assertj.JsonAssertions.assertThatJson;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.nubank.capitalgain.adapter.cli.in.request.TradeRequest;
-import com.nubank.capitalgain.core.calculator.application.dto.FeeDto;
+import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
+import com.nubank.capitalgain.core.calculator.application.dto.TaxDto;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -38,10 +39,10 @@ class JsonMapperTest {
 
     @Test
     void shoultTestSuccessfullyWriteString() {
-        final List<FeeDto> fees = Arrays.asList(
-            new FeeDto("0.00"),
-            new FeeDto("10000.00"),
-            new FeeDto("0.00"));
+        final List<OperationResultDto> fees = Arrays.asList(
+            new TaxDto("0.00"),
+            new TaxDto("10000.00"),
+            new TaxDto("0.00"));
 
         final String json = jsonMapper.writeValuesAsString(fees);
 

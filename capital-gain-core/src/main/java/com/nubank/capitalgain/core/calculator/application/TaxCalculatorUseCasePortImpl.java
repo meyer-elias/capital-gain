@@ -1,45 +1,53 @@
 package com.nubank.capitalgain.core.calculator.application;
 
-
-import com.nubank.capitalgain.core.calculator.application.dto.FeeDto;
+import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
+import com.nubank.capitalgain.core.calculator.application.dto.TaxDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TradeDto;
-import com.nubank.capitalgain.core.calculator.application.dto.TradesDto;
-import com.nubank.capitalgain.core.calculator.domain.Calculator;
-import com.nubank.capitalgain.core.calculator.domain.CalculatorGainCapital;
-import com.nubank.capitalgain.core.calculator.domain.CalculatorTax;
-import com.nubank.capitalgain.core.calculator.model.Fee;
+import com.nubank.capitalgain.core.calculator.domain.CapitalGainSimulation;
+import com.nubank.capitalgain.core.calculator.domain.TaxPolicy;
+import com.nubank.capitalgain.core.calculator.model.OperationResult;
+import com.nubank.capitalgain.core.calculator.model.TaxResult;
 import com.nubank.capitalgain.core.calculator.model.Trade;
-import com.nubank.capitalgain.core.commons.Money;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * Implementation of the TaxCalculatorUseCasePort.
+ * Implementation of the TaxCalculatorUseCasePort: maps the DTOs and delegates to the simulation.
  */
 public class TaxCalculatorUseCasePortImpl implements TaxCalculatorUseCasePort {
 
-    private final Calculator<Trade, Money> calculatorTax = new CalculatorTax(new CalculatorGainCapital());
+    private final CapitalGainSimulation simulation;
 
-    public List<FeeDto> calculate(TradesDto trades) {
-        List<Fee> fees = new ArrayList<>(trades.size());
-        trades
-            .operations()
-            .stream()
-            .map(this::mapperFrom)
-            .map(t -> new Fee(calculatorTax.computedValue(t)))
-            .forEach(fees::add);
+    /**
+     * Wire the domain. The domain packages are not exported by the module, so the core builds its own objects.
+     */
+    public TaxCalculatorUseCasePortImpl() {
+        this(new CapitalGainSimulation(new TaxPolicy()));
+    }
 
-        return fees
+    TaxCalculatorUseCasePortImpl(CapitalGainSimulation simulation) {
+        this.simulation = Objects.requireNonNull(simulation, "Simulation must be informed!");
+    }
+
+    @Override
+    public List<OperationResultDto> calculate(List<TradeDto> trades) {
+        List<Trade> domainTrades = trades.stream()
+            .map(this::toTrade)
+            .toList();
+
+        return simulation.run(domainTrades)
             .stream()
-            .map(this::mapperFrom)
+            .map(this::toDto)
             .toList();
     }
 
-    private Trade mapperFrom(TradeDto dto) {
+    private Trade toTrade(TradeDto dto) {
         return new Trade(dto.typeOperation(), dto.quantity(), dto.unitCost());
     }
 
-    private FeeDto mapperFrom(Fee fee) {
-        return new FeeDto(fee.getTax().getValue());
+    private OperationResultDto toDto(OperationResult result) {
+        return switch (result) {
+            case TaxResult taxResult -> new TaxDto(taxResult.tax().getValue());
+        };
     }
 }
