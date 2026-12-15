@@ -43,4 +43,14 @@ public record Quantity(int number) {
     public Quantity subtract(Quantity another) {
         return new Quantity(this.number - another.number);
     }
+
+    /**
+     * Verify if a quantity is greater than another.
+     *
+     * @param other Quantity to compare
+     * @return true if greater; otherwise false
+     */
+    public boolean greaterThan(Quantity other) {
+        return number > other.number;
+    }
 }
