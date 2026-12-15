@@ -4,7 +4,6 @@ package com.nubank.capitalgain.core.calculator.model;
 import com.nubank.capitalgain.core.calculator.exceptions.IllegalOperationStockException;
 import com.nubank.capitalgain.core.commons.Money;
 import com.nubank.capitalgain.core.commons.Quantity;
-import com.nubank.capitalgain.core.commons.ZeroMoney;
 
 /**
  * Represents a stock in the portfolio.
@@ -20,7 +19,7 @@ public class Stock {
      */
     public Stock() {
         this.position = new Quantity();
-        this.weightedAveragePrice = new ZeroMoney();
+        this.weightedAveragePrice = Money.ZERO;
     }
 
     /**
@@ -58,7 +57,7 @@ public class Stock {
         if (quantity.number() > position.number()) {
             throw new IllegalOperationStockException("The quantity of the order is greater than the position.");
         }
-        this.position = quantity.subtract(position);
+        this.position = position.subtract(quantity);
     }
 
     /**

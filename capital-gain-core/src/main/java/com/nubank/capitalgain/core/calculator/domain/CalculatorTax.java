@@ -4,7 +4,6 @@ package com.nubank.capitalgain.core.calculator.domain;
 import com.nubank.capitalgain.core.calculator.model.Trade;
 import com.nubank.capitalgain.core.commons.Money;
 import com.nubank.capitalgain.core.commons.Percentage;
-import com.nubank.capitalgain.core.commons.ZeroMoney;
 
 /**
  * Represents a calculator for fees.
@@ -32,7 +31,7 @@ public class CalculatorTax extends AbstractCalculatorDecorator {
             return tax(capitalGain);
         } else {
             // No tax
-            return new ZeroMoney();
+            return Money.ZERO;
         }
     }
 
@@ -52,7 +51,7 @@ public class CalculatorTax extends AbstractCalculatorDecorator {
      * @return true if the transaction has profit, false otherwise
      */
     private boolean hasProfit(Money capitalGain) {
-        return capitalGain.isPositive() && capitalGain.greaterThan(new ZeroMoney());
+        return capitalGain.isPositive() && capitalGain.greaterThan(Money.ZERO);
     }
 
     private Money tax(Money capitalGain) {

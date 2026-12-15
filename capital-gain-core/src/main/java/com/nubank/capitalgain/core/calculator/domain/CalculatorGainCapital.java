@@ -3,7 +3,6 @@ package com.nubank.capitalgain.core.calculator.domain;
 import com.nubank.capitalgain.core.calculator.model.Stock;
 import com.nubank.capitalgain.core.calculator.model.Trade;
 import com.nubank.capitalgain.core.commons.Money;
-import com.nubank.capitalgain.core.commons.ZeroMoney;
 
 /**
  * Represents a calculator for the capital gain.
@@ -11,7 +10,7 @@ import com.nubank.capitalgain.core.commons.ZeroMoney;
 public class CalculatorGainCapital implements Calculator<Trade, Money> {
 
     private final Stock stock = new Stock();
-    private Money capitalGain = new ZeroMoney();
+    private Money capitalGain = Money.ZERO;
 
     /**
      * Compute the trade
@@ -36,7 +35,7 @@ public class CalculatorGainCapital implements Calculator<Trade, Money> {
      */
     void buy(Trade trade) {
         stock.add(trade.unitCost(), trade.quantity());
-        this.capitalGain = new ZeroMoney();
+        this.capitalGain = Money.ZERO;
     }
 
     /**

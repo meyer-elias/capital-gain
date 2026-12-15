@@ -17,6 +17,8 @@ public class Money {
 
     private final BigDecimal value;
 
+	public static final Money ZERO = new Money(BigDecimal.ZERO);
+
     /**
      * Constructor
      *

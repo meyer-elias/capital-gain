@@ -3,7 +3,9 @@ package com.nubank.capitalgain.core.commons;
 /**
  * Represents a quantity of something.
  */
-public record Quantity(Integer number) {
+public record Quantity(int number) {
+
+	public static final Quantity ZERO = new Quantity(0);
 
     /**
      * Constructor to create a quantity.
@@ -38,7 +40,7 @@ public record Quantity(Integer number) {
      *
      * @return Quantity with the subtraction of the quantities.
      */
-    public Quantity subtract(Quantity quantity) {
-        return new Quantity(quantity.number - number);
+    public Quantity subtract(Quantity another) {
+        return new Quantity(this.number - another.number);
     }
 }
