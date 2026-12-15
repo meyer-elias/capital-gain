@@ -18,7 +18,7 @@ public class Stock {
      * Constructor default
      */
     public Stock() {
-        this.position = new Quantity();
+        this.position = Quantity.ZERO;
         this.weightedAveragePrice = Money.ZERO;
     }
 
