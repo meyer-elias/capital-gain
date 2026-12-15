@@ -51,7 +51,7 @@ public class CalculatorTax extends AbstractCalculatorDecorator {
      * @return true if the transaction has profit, false otherwise
      */
     private boolean hasProfit(Money capitalGain) {
-        return capitalGain.isPositive() && capitalGain.greaterThan(Money.ZERO);
+        return capitalGain.isPositive();
     }
 
     private Money tax(Money capitalGain) {

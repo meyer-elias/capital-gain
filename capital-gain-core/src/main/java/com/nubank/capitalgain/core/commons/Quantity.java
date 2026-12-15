@@ -5,7 +5,7 @@ package com.nubank.capitalgain.core.commons;
  */
 public record Quantity(int number) {
 
-	public static final Quantity ZERO = new Quantity(0);
+    public static final Quantity ZERO = new Quantity(0);
 
     /**
      * Constructor to create a quantity.
