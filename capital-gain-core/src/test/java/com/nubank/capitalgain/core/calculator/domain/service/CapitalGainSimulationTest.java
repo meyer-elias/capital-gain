@@ -1,12 +1,12 @@
-package com.nubank.capitalgain.core.calculator.domain;
+package com.nubank.capitalgain.core.calculator.domain.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.nubank.capitalgain.core.calculator.model.OperationError;
-import com.nubank.capitalgain.core.calculator.model.OperationResult;
-import com.nubank.capitalgain.core.calculator.model.TaxResult;
-import com.nubank.capitalgain.core.calculator.model.Trade;
-import com.nubank.capitalgain.core.calculator.model.TypeOperation;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationError;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationResult;
+import com.nubank.capitalgain.core.calculator.domain.model.TaxResult;
+import com.nubank.capitalgain.core.calculator.domain.model.Trade;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationType;
 import com.nubank.capitalgain.core.commons.Money;
 import java.math.BigDecimal;
 import java.util.List;
@@ -106,11 +106,11 @@ class CapitalGainSimulationTest {
     }
 
     private static Trade buy(String unitCost, int quantity) {
-        return new Trade(TypeOperation.BUY, quantity, new BigDecimal(unitCost));
+        return new Trade(OperationType.BUY, quantity, new BigDecimal(unitCost));
     }
 
     private static Trade sell(String unitCost, int quantity) {
-        return new Trade(TypeOperation.SELL, quantity, new BigDecimal(unitCost));
+        return new Trade(OperationType.SELL, quantity, new BigDecimal(unitCost));
     }
 
     private static TaxResult tax(String value) {

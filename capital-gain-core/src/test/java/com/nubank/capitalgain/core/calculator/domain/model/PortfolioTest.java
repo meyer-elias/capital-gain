@@ -1,9 +1,9 @@
-package com.nubank.capitalgain.core.calculator.model;
+package com.nubank.capitalgain.core.calculator.domain.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.nubank.capitalgain.core.calculator.exceptions.IllegalOperationStockException;
+import com.nubank.capitalgain.core.calculator.domain.exception.IllegalOperationStockException;
 import com.nubank.capitalgain.core.commons.Money;
 import com.nubank.capitalgain.core.commons.Quantity;
 import java.math.BigDecimal;
@@ -101,10 +101,10 @@ class PortfolioTest {
     }
 
     private static Trade buy(String unitCost, int quantity) {
-        return new Trade(TypeOperation.BUY, quantity, new BigDecimal(unitCost));
+        return new Trade(OperationType.BUY, quantity, new BigDecimal(unitCost));
     }
 
     private static Trade sell(String unitCost, int quantity) {
-        return new Trade(TypeOperation.SELL, quantity, new BigDecimal(unitCost));
+        return new Trade(OperationType.SELL, quantity, new BigDecimal(unitCost));
     }
 }

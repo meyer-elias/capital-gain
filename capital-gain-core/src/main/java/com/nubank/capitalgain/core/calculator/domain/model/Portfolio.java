@@ -1,6 +1,6 @@
-package com.nubank.capitalgain.core.calculator.model;
+package com.nubank.capitalgain.core.calculator.domain.model;
 
-import com.nubank.capitalgain.core.calculator.exceptions.IllegalOperationStockException;
+import com.nubank.capitalgain.core.calculator.domain.exception.IllegalOperationStockException;
 import com.nubank.capitalgain.core.commons.Money;
 import com.nubank.capitalgain.core.commons.Quantity;
 

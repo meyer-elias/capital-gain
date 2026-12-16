@@ -1,6 +1,6 @@
-package com.nubank.capitalgain.core.calculator.domain;
+package com.nubank.capitalgain.core.calculator.domain.service;
 
-import com.nubank.capitalgain.core.calculator.model.Trade;
+import com.nubank.capitalgain.core.calculator.domain.model.Trade;
 import com.nubank.capitalgain.core.commons.Money;
 import com.nubank.capitalgain.core.commons.Percentage;
 

@@ -26,15 +26,15 @@ class JsonMapperTest {
             {"operation":"sell","quantity":5000,"unit-cost":5.00}]}
             """;
 
-        List<TradeRequest> tradesArray = Arrays.asList((TradeRequest[]) jsonMapper.readValue(json, TradeRequest[].class));
+        List<TradeRequest> tradesArray = Arrays.asList(jsonMapper.readValue(json, TradeRequest[].class));
 
         assertThat(tradesArray)
             .hasSize(3)
-            .filteredOn(t -> t.typeOperation().equalsIgnoreCase("BUY"))
+            .filteredOn(t -> t.operationType().equalsIgnoreCase("BUY"))
             .hasSize(1);
 
         assertThat(tradesArray)
-            .filteredOn(t -> t.typeOperation().equalsIgnoreCase("SELL"))
+            .filteredOn(t -> t.operationType().equalsIgnoreCase("SELL"))
             .hasSize(2);
     }
 

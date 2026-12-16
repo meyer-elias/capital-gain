@@ -1,4 +1,4 @@
-package com.nubank.capitalgain.core.calculator.exceptions;
+package com.nubank.capitalgain.core.calculator.domain.exception;
 
 public class IllegalOperationStockException extends RuntimeException {
 

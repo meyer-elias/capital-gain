@@ -1,10 +1,10 @@
-package com.nubank.capitalgain.core.calculator.domain;
+package com.nubank.capitalgain.core.calculator.domain.service;
 
-import com.nubank.capitalgain.core.calculator.model.OperationError;
-import com.nubank.capitalgain.core.calculator.model.OperationResult;
-import com.nubank.capitalgain.core.calculator.model.Portfolio;
-import com.nubank.capitalgain.core.calculator.model.TaxResult;
-import com.nubank.capitalgain.core.calculator.model.Trade;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationError;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationResult;
+import com.nubank.capitalgain.core.calculator.domain.model.Portfolio;
+import com.nubank.capitalgain.core.calculator.domain.model.TaxResult;
+import com.nubank.capitalgain.core.calculator.domain.model.Trade;
 import com.nubank.capitalgain.core.commons.Money;
 import java.util.ArrayList;
 import java.util.List;

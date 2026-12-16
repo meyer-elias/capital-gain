@@ -7,6 +7,6 @@ public class CapitalGainMain {
 
     public static void main(String[] args) {
         TaxCalculatorAdapterCli taxCalculatorAdapterCli = new TaxCalculatorAdapterCli(new TaxCalculatorUseCasePortImpl());
-        taxCalculatorAdapterCli.calculate();
+        taxCalculatorAdapterCli.run(System.in, System.out);
     }
 }
