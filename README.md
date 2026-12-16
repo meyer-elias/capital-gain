@@ -26,42 +26,60 @@ Além disso, as bibliotecas abaixo foram utilizadas:
     - Assertj (3.27.2);
     - json-unit-assertj (4.1.0);
 
-O projeto seguiu o príncipio de Hexagonal Architecture a fim de isolar o domínio e incrementar outras **ports** conforme for a evoluir da solução.
-Portanto, obedeceu o seguinte layout:
+O projeto segue a **Arquitetura Hexagonal**, para isolar o domínio e permitir novos **adapters** (ex.: HTTP) sem alterá-lo.
+O `module-info` do core exporta apenas a camada `application`: o adapter não enxerga o domínio.
 
 ```
 /capital-gain (root)
 ├── capital-gain-core (module)
-│   └── src/main/java
-│       └── com.nubank.capitalgain.core
-│           ├── calculator
-│           │   ├── application
-│           │   ├── exception
-│           │   ├── domain
-│           │   └── model
-│           └── commons
+│   └── com.nubank.capitalgain.core
+│       ├── calculator
+│       │   ├── application          Porta (use case) e DTOs: mapeia e delega ao domínio
+│       │   │   └── dto
+│       │   └── domain
+│       │       ├── model            Trade, Portfolio, OperationResult (TaxResult | OperationError)
+│       │       ├── service          CapitalGainSimulation, TaxPolicy
+│       │       └── exception
+│       └── commons                  Value objects: Money, Quantity, Percentage
 └── capital-gain-adapter-cli (module)
-    └── src/main/java
-        └── com.nubank.capitalgain.adapter.cli
-            ├── in
-            └── CapitalGainMain.java
+    └── com.nubank.capitalgain.adapter.cli
+        ├── in                       Leitura do stdin, escrita do stdout (JSON)
+        └── CapitalGainMain.java
 ```
 
-No package `capital-gain-core/com.nubank.capitalgain.core/commons` há os tipos de objetos primitivos para facilitar o encapsulamento e incrementar a
-legibilidade.
-O `model` são objetos mais elaborados e fazem sentido para melhor entendimento do contexto do negócio. Veja:
+### Design
 
-Já no `calculator` reside o cálculo. No meu entendimento, é necessário efetuar o cálculo do ganho de capital conforme a transação
-de compra ou venda das ações. Além disso, sobre este comportamento, é necessário adicionar outro comportamento (taxar) esse lucro/perda e, portanto,
-utilizei o pattern `Decorator` para aplicar o cálculo
-do imposto. Imaginei que, dessa forma, outros tipos ou regras de cobranças poderiam ser inseridas nessa estrutura caso fosse desejado.
+- **Value objects** (`commons`): `Money`, `Quantity` e `Percentage` são imutáveis e concentram arredondamento e validação,
+  evitando o uso de tipos primitivos soltos.
+- **`Portfolio`** (agregado): o estado de uma simulação — posição, preço médio ponderado e prejuízo acumulado.
+  A venda calcula o ganho, baixa a posição e deduz o prejuízo numa única operação, e protege a invariante de nunca
+  vender mais do que a posição.
+- **`TaxPolicy`** (policy): regra do imposto — 20% sobre o lucro, com isenção para operações de até R$ 20.000,00.
+- **`CapitalGainSimulation`** (domain service): processa as operações de uma linha, em ordem, e devolve um resultado
+  por operação. Cada execução cria o seu próprio `Portfolio`, garantindo que as linhas sejam simulações independentes.
+- **`OperationResult`** (sealed interface): o resultado de cada operação é um `TaxResult` ou um `OperationError`.
+  Por ser selado, o compilador obriga todo `switch` a tratar os dois casos.
 
-Por fim, foram criados testes unitários para validação de alguns pontos. São:
+### Venda acima da posição
 
-- Cenários/Casos de testes dispostos no enunciado do desafio para validação;
-- Escrita e leitura de Json;
+Uma venda com quantidade maior que a posição atual não interrompe o processamento: aquela operação retorna um erro,
+não altera o estado, e as seguintes são calculadas normalmente.
 
-Há informações de javadoc no código para facilitar melhor compreensão da solução.
+```
+[{"operation":"buy", "unit-cost":10.00, "quantity": 10000}, {"operation":"sell", "unit-cost":20.00, "quantity": 11000}, {"operation":"sell", "unit-cost":20.00, "quantity": 5000}]
+```
+```
+[{"tax":0.00},{"error":"Can't sell more stocks than you have"},{"tax":10000.00}]
+```
+
+### Testes
+
+- Casos do enunciado (`CapitalGainSimulationTest`);
+- Regras do `Portfolio` (preço médio, dedução de prejuízo, venda acima da posição) e da `TaxPolicy`;
+- Mapeamento do use case e serialização JSON;
+- Ponta a ponta do CLI (`TaxCalculatorAdapterCliTest`): o stdout contém apenas as linhas JSON.
+
+Há informações de javadoc no código para facilitar a compreensão da solução.
 
 ## Executar
 
@@ -77,15 +95,12 @@ docker build -t capital-gain . && docker run -it capital-gain
 
 ##### Gradle e Java
 
-Efetue o build do projeto via gradle:
+É necessário o **Java 21** (o build usa a toolchain do Gradle). Na raiz do projeto:
 
-```groovy
-gradle build
-  ```
-
-Vá o diretório **build** e execute:
-
-```java
-java -jar ./libs/capital-gain-adapter-cli-1.0-SNAPSHOT.jar
+```shell
+./gradlew build
+java -jar capital-gain-adapter-cli/build/libs/capital-gain-adapter-cli-1.0-SNAPSHOT.jar < input.txt
 ```
-    
+
+O arquivo de entrada tem uma simulação (lista JSON) por linha e termina com uma linha vazia. A saída, no stdout,
+tem uma lista de resultados por linha de entrada. Com Docker, use `docker run -i capital-gain < input.txt`.
