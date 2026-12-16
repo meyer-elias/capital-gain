@@ -4,6 +4,7 @@ import static net.javacrumbs.jsonunit.assertj.JsonAssertions.assertThatJson;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.nubank.capitalgain.adapter.cli.in.request.TradeRequest;
+import com.nubank.capitalgain.core.calculator.application.dto.ErrorDto;
 import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TaxDto;
 import java.util.Arrays;
@@ -50,5 +51,19 @@ class JsonMapperTest {
             .isArray()
             .hasSize(3)
             .isEqualTo("[{tax:0.00},{tax:10000.00},{tax:0.00}]");
+    }
+
+    @Test
+    @DisplayName("Serializes a list with taxes and errors")
+    void shouldWriteTaxesAndErrors() {
+        final List<OperationResultDto> results = List.of(
+            new TaxDto("0.00"),
+            new ErrorDto("Can't sell more stocks than you have"),
+            new TaxDto("10000.00"));
+
+        final String json = jsonMapper.writeValuesAsString(results);
+
+        assertThatJson(json)
+            .isEqualTo("[{tax:0.00},{error:\"Can't sell more stocks than you have\"},{tax:10000.00}]");
     }
 }

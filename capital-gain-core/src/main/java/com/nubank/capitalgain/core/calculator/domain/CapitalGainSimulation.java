@@ -1,5 +1,6 @@
 package com.nubank.capitalgain.core.calculator.domain;
 
+import com.nubank.capitalgain.core.calculator.model.OperationError;
 import com.nubank.capitalgain.core.calculator.model.OperationResult;
 import com.nubank.capitalgain.core.calculator.model.Portfolio;
 import com.nubank.capitalgain.core.calculator.model.TaxResult;
@@ -10,7 +11,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Processes the trades of one simulation, in order, and returns one result per trade.
+ * Processes the trades of one simulation, in order, and returns one result per trade. A sell above the position is
+ * rejected with an error and does not change the portfolio.
  */
 public final class CapitalGainSimulation {
 
@@ -39,6 +41,9 @@ public final class CapitalGainSimulation {
         if (trade.isBuy()) {
             portfolio.buy(trade);
             return TaxResult.NONE;
+        }
+        if (!portfolio.canSell(trade.quantity())) {
+            return OperationError.INSUFFICIENT_STOCK;
         }
         Money taxableProfit = portfolio.sell(trade);
         return new TaxResult(taxPolicy.taxFor(trade, taxableProfit));

@@ -1,10 +1,12 @@
 package com.nubank.capitalgain.core.calculator.application;
 
+import com.nubank.capitalgain.core.calculator.application.dto.ErrorDto;
 import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TaxDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TradeDto;
 import com.nubank.capitalgain.core.calculator.domain.CapitalGainSimulation;
 import com.nubank.capitalgain.core.calculator.domain.TaxPolicy;
+import com.nubank.capitalgain.core.calculator.model.OperationError;
 import com.nubank.capitalgain.core.calculator.model.OperationResult;
 import com.nubank.capitalgain.core.calculator.model.TaxResult;
 import com.nubank.capitalgain.core.calculator.model.Trade;
@@ -48,6 +50,7 @@ public class TaxCalculatorUseCasePortImpl implements TaxCalculatorUseCasePort {
     private OperationResultDto toDto(OperationResult result) {
         return switch (result) {
             case TaxResult taxResult -> new TaxDto(taxResult.tax().getValue());
+            case OperationError error -> new ErrorDto(error.message());
         };
     }
 }

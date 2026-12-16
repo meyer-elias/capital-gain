@@ -2,6 +2,7 @@ package com.nubank.capitalgain.core.calculator.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.nubank.capitalgain.core.calculator.application.dto.ErrorDto;
 import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TaxDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TradeDto;
@@ -46,5 +47,15 @@ class TaxCalculatorUseCasePortImplTest {
             new TradeDto(TypeOperation.SELL, "15.00", 10000)));
 
         assertThat(results).containsExactly(NO_TAX, NO_TAX, NO_TAX);
+    }
+
+    @Test
+    @DisplayName("Maps an insufficient stock error to its message")
+    void shouldMapInsufficientStockError() {
+        List<OperationResultDto> results = useCase.calculate(List.of(
+            new TradeDto(TypeOperation.BUY, "10.00", 100),
+            new TradeDto(TypeOperation.SELL, "10.00", 101)));
+
+        assertThat(results).containsExactly(NO_TAX, new ErrorDto("Can't sell more stocks than you have"));
     }
 }

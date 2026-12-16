@@ -2,6 +2,7 @@ package com.nubank.capitalgain.core.calculator.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.nubank.capitalgain.core.calculator.model.OperationError;
 import com.nubank.capitalgain.core.calculator.model.OperationResult;
 import com.nubank.capitalgain.core.calculator.model.TaxResult;
 import com.nubank.capitalgain.core.calculator.model.Trade;
@@ -39,6 +40,37 @@ class CapitalGainSimulationTest {
         List<OperationResult> results = simulation.run(List.of(buy("10.00", 10000), sell("20.00", 5000)));
 
         assertThat(results).containsExactly(NO_TAX, tax("10000.00"));
+    }
+
+    @Test
+    @DisplayName("Returns an error for a sell above the position and goes on with the next trades")
+    void shouldReturnErrorWhenSellingMoreThanThePosition() {
+        List<OperationResult> results = simulation.run(List.of(
+            buy("10.00", 10000),
+            sell("20.00", 11000),
+            sell("20.00", 5000)));
+
+        assertThat(results).containsExactly(NO_TAX, OperationError.INSUFFICIENT_STOCK, tax("10000.00"));
+    }
+
+    @Test
+    @DisplayName("A rejected sell does not change the position, the average price nor the loss")
+    void shouldNotChangeStateWhenSellIsRejected() {
+        List<OperationResult> results = simulation.run(List.of(
+            buy("10.00", 10000),
+            sell("5.00", 5000),       // loss 25000, 5000 stocks left
+            sell("1.00", 5001),       // rejected
+            sell("20.00", 5000)));    // profit 50000 - loss 25000 = 25000 -> tax 5000
+
+        assertThat(results).containsExactly(NO_TAX, NO_TAX, OperationError.INSUFFICIENT_STOCK, tax("5000.00"));
+    }
+
+    @Test
+    @DisplayName("A sell without any stock returns an error")
+    void shouldReturnErrorWhenSellingWithoutStock() {
+        List<OperationResult> results = simulation.run(List.of(sell("20.00", 1), buy("10.00", 100)));
+
+        assertThat(results).containsExactly(OperationError.INSUFFICIENT_STOCK, NO_TAX);
     }
 
     static Stream<Arguments> challengeCases() {
