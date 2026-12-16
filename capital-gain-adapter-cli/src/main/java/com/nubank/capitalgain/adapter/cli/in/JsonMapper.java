@@ -1,31 +1,26 @@
 package com.nubank.capitalgain.adapter.cli.in;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.UncheckedIOException;
 
 class JsonMapper {
 
-    private final ObjectMapper objectMapper;
-
-    public JsonMapper() {
-        this.objectMapper = new ObjectMapper();
-        objectMapper.configure(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS, true);
-    }
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     public String writeValuesAsString(Object object) {
         try {
             return objectMapper.writeValueAsString(object);
         } catch (JsonProcessingException e) {
-            throw new RuntimeException("Error serializing object to JSON", e);
+            throw new UncheckedIOException("Error serializing object to JSON", e);
         }
     }
 
-    public Object readValue(String json, Class<?> valueType) {
+    public <T> T readValue(String json, Class<T> valueType) {
         try {
             return objectMapper.readValue(json, valueType);
         } catch (JsonProcessingException e) {
-            throw new RuntimeException("Error deserializing JSON to object", e);
+            throw new UncheckedIOException("Error deserializing JSON to object", e);
         }
     }
 }

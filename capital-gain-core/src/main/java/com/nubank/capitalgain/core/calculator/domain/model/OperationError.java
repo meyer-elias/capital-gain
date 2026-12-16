@@ -1,4 +1,4 @@
-package com.nubank.capitalgain.core.calculator.model;
+package com.nubank.capitalgain.core.calculator.domain.model;
 
 /**
  * Business error of one trade. The trade is rejected and does not change the portfolio.

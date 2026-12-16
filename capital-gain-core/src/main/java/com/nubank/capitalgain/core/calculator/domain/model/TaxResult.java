@@ -1,4 +1,4 @@
-package com.nubank.capitalgain.core.calculator.model;
+package com.nubank.capitalgain.core.calculator.domain.model;
 
 import com.nubank.capitalgain.core.commons.Money;
 import java.util.Objects;

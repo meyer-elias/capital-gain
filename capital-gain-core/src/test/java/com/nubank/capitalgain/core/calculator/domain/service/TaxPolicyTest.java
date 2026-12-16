@@ -1,9 +1,9 @@
-package com.nubank.capitalgain.core.calculator.domain;
+package com.nubank.capitalgain.core.calculator.domain.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.nubank.capitalgain.core.calculator.model.Trade;
-import com.nubank.capitalgain.core.calculator.model.TypeOperation;
+import com.nubank.capitalgain.core.calculator.domain.model.Trade;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationType;
 import com.nubank.capitalgain.core.commons.Money;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.DisplayName;
@@ -55,6 +55,6 @@ class TaxPolicyTest {
     }
 
     private static Trade sell(String unitCost, int quantity) {
-        return new Trade(TypeOperation.SELL, quantity, new BigDecimal(unitCost));
+        return new Trade(OperationType.SELL, quantity, new BigDecimal(unitCost));
     }
 }

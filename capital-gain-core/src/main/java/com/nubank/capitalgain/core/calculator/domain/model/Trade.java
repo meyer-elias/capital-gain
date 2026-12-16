@@ -1,4 +1,4 @@
-package com.nubank.capitalgain.core.calculator.model;
+package com.nubank.capitalgain.core.calculator.domain.model;
 
 import com.nubank.capitalgain.core.commons.Money;
 import com.nubank.capitalgain.core.commons.Quantity;
@@ -7,14 +7,14 @@ import java.math.BigDecimal;
 /**
  * Record that represents a trading operation.
  *
- * @param typeOperation The operation of operation
+ * @param operationType Buy or sell
  * @param quantity      The quantity of the trade
  * @param unitCost      The unit cost of the trade
  */
-public record Trade(TypeOperation typeOperation, Quantity quantity, Money unitCost) {
+public record Trade(OperationType operationType, Quantity quantity, Money unitCost) {
 
-    public Trade(TypeOperation typeOperation, int quantity, BigDecimal unitCost) {
-        this(typeOperation, new Quantity(quantity), new Money(unitCost));
+    public Trade(OperationType operationType, int quantity, BigDecimal unitCost) {
+        this(operationType, new Quantity(quantity), new Money(unitCost));
     }
 
     /**
@@ -32,7 +32,7 @@ public record Trade(TypeOperation typeOperation, Quantity quantity, Money unitCo
      * @return True if the trade is a buy operation, false otherwise
      */
     public boolean isBuy() {
-        return typeOperation == TypeOperation.BUY;
+        return operationType == OperationType.BUY;
     }
 
     /**
@@ -41,6 +41,6 @@ public record Trade(TypeOperation typeOperation, Quantity quantity, Money unitCo
      * @return True if the trade is a sell operation, false otherwise
      */
     public boolean isSell() {
-        return typeOperation == TypeOperation.SELL;
+        return operationType == OperationType.SELL;
     }
 }

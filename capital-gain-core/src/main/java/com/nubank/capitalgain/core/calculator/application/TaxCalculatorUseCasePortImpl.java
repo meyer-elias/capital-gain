@@ -4,12 +4,12 @@ import com.nubank.capitalgain.core.calculator.application.dto.ErrorDto;
 import com.nubank.capitalgain.core.calculator.application.dto.OperationResultDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TaxDto;
 import com.nubank.capitalgain.core.calculator.application.dto.TradeDto;
-import com.nubank.capitalgain.core.calculator.domain.CapitalGainSimulation;
-import com.nubank.capitalgain.core.calculator.domain.TaxPolicy;
-import com.nubank.capitalgain.core.calculator.model.OperationError;
-import com.nubank.capitalgain.core.calculator.model.OperationResult;
-import com.nubank.capitalgain.core.calculator.model.TaxResult;
-import com.nubank.capitalgain.core.calculator.model.Trade;
+import com.nubank.capitalgain.core.calculator.domain.service.CapitalGainSimulation;
+import com.nubank.capitalgain.core.calculator.domain.service.TaxPolicy;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationError;
+import com.nubank.capitalgain.core.calculator.domain.model.OperationResult;
+import com.nubank.capitalgain.core.calculator.domain.model.TaxResult;
+import com.nubank.capitalgain.core.calculator.domain.model.Trade;
 import java.util.List;
 import java.util.Objects;
 
@@ -44,7 +44,7 @@ public class TaxCalculatorUseCasePortImpl implements TaxCalculatorUseCasePort {
     }
 
     private Trade toTrade(TradeDto dto) {
-        return new Trade(dto.typeOperation(), dto.quantity(), dto.unitCost());
+        return new Trade(dto.operationType(), dto.quantity(), dto.unitCost());
     }
 
     private OperationResultDto toDto(OperationResult result) {
