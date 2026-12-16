@@ -9,11 +9,13 @@ import java.util.Objects;
 /**
  * Represents a monetary value.
  */
-public class Money {
+public final class Money {
 
     private static final int DECIMAL_PLACES_LIMIT = 2;
 
     private static final NumberFormat FORMATTER = NumberFormat.getInstance(Locale.ENGLISH);
+
+    public static final Money ZERO = new Money(BigDecimal.ZERO);
 
     private final BigDecimal value;
 
